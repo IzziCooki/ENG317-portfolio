@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{% block title %}Login{% endblock %}
+
+{% block content %}
+<section style="max-width: 400px; margin: 4rem auto;">
+    <div class="artifact-card">
+        <h2 style="text-align: center; margin-bottom: 2rem;">Admin Login</h2>
+        
+        {% with messages = get_flashed_messages() %}
+          {% if messages %}
+            {% for message in messages %}
+              <div class="flash-message" style="background: #fee2e2; color: #991b1b; border-color: #fecaca;">{{ message }}</div>
+            {% endfor %}
+          {% endif %}
+        {% endwith %}
+
+        <form method="POST">
+            <label for="email">Email</label>
+            <input type="text" id="email" name="email" required placeholder="email@example.com">
+            
+            <label for="password">Password</label>
+            <input type="password" id="password" name="password" required style="width: 100%; padding: 0.75rem 1rem; border: 1px solid var(--border-color); border-radius: 8px; margin-bottom: 1.5rem;">
+            
+            <button type="submit" style="width: 100%;">Login</button>
+        </form>
+    </div>
+</section>
+{% endblock %}

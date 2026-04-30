@@ -244,6 +244,7 @@ footer {
 .reflection-body {
     font-size: 1.1rem;
     line-height: 1.8;
+    white-space: pre-wrap;
 }
 
 .reflection-body p {

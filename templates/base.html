@@ -20,6 +20,9 @@
                     <li><a href="{{ url_for('about') }}">About Me</a></li>
                     <li><a href="{{ url_for('artifacts') }}">Artifacts</a></li>
                     <li><a href="{{ url_for('reflection') }}">Reflection</a></li>
+                    {% if session.get('logged_in') %}
+                        <li><a href="{{ url_for('logout') }}">Logout</a></li>
+                    {% endif %}
                 </ul>
             </nav>
         </header>

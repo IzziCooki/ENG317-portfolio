@@ -1,11 +1,20 @@
-from flask import Flask, render_template, request, redirect, url_for, flash
+from flask import Flask, render_template, request, redirect, url_for, flash, session
 import json
 import os
+from markupsafe import escape
+from werkzeug.security import generate_password_hash, check_password_hash
+from functools import wraps
 
 app = Flask(__name__)
-app.secret_key = 'supersecretkey' # Needed for flashing messages
+app.secret_key = 'supersecretkey' # In a real app, use a strong random key
 
 CONTENT_FILE = 'content.json'
+
+# Hardcoded credentials for now
+ADMIN_EMAIL = "deanhauser10@gmail.com"
+# In a real app, never store the raw password or hash directly in code like this,
+# but for this specific request, we'll set it up as requested.
+ADMIN_PASSWORD_HASH = generate_password_hash("25Seabright@")
 
 def load_content():
     with open(CONTENT_FILE, 'r') as f:
@@ -14,6 +23,15 @@ def load_content():
 def save_content(data):
     with open(CONTENT_FILE, 'w') as f:
         json.dump(data, f, indent=4)
+
+# Login required decorator
+def login_required(f):
+    @wraps(f)
+    def decorated_function(*args, **kwargs):
+        if not session.get('logged_in'):
+            return redirect(url_for('login'))
+        return f(*args, **kwargs)
+    return decorated_function
 
 @app.route('/')
 def home():
@@ -35,40 +53,60 @@ def reflection():
     content = load_content()
     return render_template('reflection.html', data=content['reflection'])
 
+@app.route('/login', methods=['GET', 'POST'])
+def login():
+    if request.method == 'POST':
+        email = request.form.get('email')
+        password = request.form.get('password')
+        
+        if email == ADMIN_EMAIL and check_password_hash(ADMIN_PASSWORD_HASH, password):
+            session['logged_in'] = True
+            return redirect(url_for('admin'))
+        else:
+            flash('Invalid email or password')
+            
+    return render_template('login.html')
+
+@app.route('/logout')
+def logout():
+    session.pop('logged_in', None)
+    return redirect(url_for('home'))
+
 @app.route('/admin', methods=['GET', 'POST'])
+@login_required
 def admin():
     content = load_content()
     
     if request.method == 'POST':
-        # Update Home
-        content['home']['title'] = request.form.get('home_title')
-        content['home']['subtitle'] = request.form.get('home_subtitle')
-        content['home']['intro_p1'] = request.form.get('home_p1')
-        content['home']['intro_p2'] = request.form.get('home_p2')
-        content['home']['highlight_1_title'] = request.form.get('h1_title')
-        content['home']['highlight_1_desc'] = request.form.get('h1_desc')
-        content['home']['highlight_2_title'] = request.form.get('h2_title')
-        content['home']['highlight_2_desc'] = request.form.get('h2_desc')
-        content['home']['highlight_3_title'] = request.form.get('h3_title')
-        content['home']['highlight_3_desc'] = request.form.get('h3_desc')
+        # Sanitize and Update Home
+        content['home']['title'] = escape(request.form.get('home_title'))
+        content['home']['subtitle'] = escape(request.form.get('home_subtitle'))
+        content['home']['intro_p1'] = escape(request.form.get('home_p1'))
+        content['home']['intro_p2'] = escape(request.form.get('home_p2'))
+        content['home']['highlight_1_title'] = escape(request.form.get('h1_title'))
+        content['home']['highlight_1_desc'] = escape(request.form.get('h1_desc'))
+        content['home']['highlight_2_title'] = escape(request.form.get('h2_title'))
+        content['home']['highlight_2_desc'] = escape(request.form.get('h2_desc'))
+        content['home']['highlight_3_title'] = escape(request.form.get('h3_title'))
+        content['home']['highlight_3_desc'] = escape(request.form.get('h3_desc'))
         
-        # Update About
-        content['about']['profile_text'] = request.form.get('about_profile')
-        content['about']['industry_text'] = request.form.get('about_industry')
-        content['about']['skills_label'] = request.form.get('about_skills_label')
-        content['about']['skills_list'] = request.form.get('about_skills_list')
-        content['about']['goals_title'] = request.form.get('about_goals_title')
-        content['about']['goals_text'] = request.form.get('about_goals_text')
+        # Sanitize and Update About
+        content['about']['profile_text'] = escape(request.form.get('about_profile'))
+        content['about']['industry_text'] = escape(request.form.get('about_industry'))
+        content['about']['skills_label'] = escape(request.form.get('about_skills_label'))
+        content['about']['skills_list'] = escape(request.form.get('about_skills_list'))
+        content['about']['goals_title'] = escape(request.form.get('about_goals_title'))
+        content['about']['goals_text'] = escape(request.form.get('about_goals_text'))
         
-        # Update Reflection
-        content['reflection']['main_text'] = request.form.get('reflection_main')
+        # Sanitize and Update Reflection
+        content['reflection']['main_text'] = escape(request.form.get('reflection_main'))
         
-        # Update Artifacts (Simple handling for 2 items)
+        # Sanitize and Update Artifacts
         for i in range(len(content['artifacts']['items'])):
-            content['artifacts']['items'][i]['title'] = request.form.get(f'art_{i}_title')
-            content['artifacts']['items'][i]['context'] = request.form.get(f'art_{i}_context')
-            content['artifacts']['items'][i]['reflection'] = request.form.get(f'art_{i}_reflection')
-            content['artifacts']['items'][i]['file'] = request.form.get(f'art_{i}_file')
+            content['artifacts']['items'][i]['title'] = escape(request.form.get(f'art_{i}_title'))
+            content['artifacts']['items'][i]['context'] = escape(request.form.get(f'art_{i}_context'))
+            content['artifacts']['items'][i]['reflection'] = escape(request.form.get(f'art_{i}_reflection'))
+            content['artifacts']['items'][i]['file'] = escape(request.form.get(f'art_{i}_file'))
 
         save_content(content)
         flash('Content updated successfully!')
