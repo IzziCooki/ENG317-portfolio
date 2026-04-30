@@ -1,0 +1,2 @@
+This is a placeholder for your first portfolio artifact (e.g., a technical report or business memo). 
+Replace this file with your actual project file (PDF, Word, or HTML) in the 'artifacts/' folder.

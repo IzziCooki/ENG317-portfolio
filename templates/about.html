@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+
+{% block title %}About Me{% endblock %}
+
+{% block content %}
+<section id="profile">
+    <h2>Profile</h2>
+    <p>{{ data.profile_text }}</p>
+    <p>{{ data.industry_text }}</p>
+</section>
+{% endblock %}

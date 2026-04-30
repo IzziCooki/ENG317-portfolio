@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+
+{% block title %}Artifacts{% endblock %}
+
+{% block content %}
+<section id="artifacts-intro">
+    <h2>Selected Works</h2>
+    <p>{{ data.intro }}</p>
+</section>
+
+{% for item in data['items'] %}
+<section class="artifact-card">
+    <h3>{{ item.title }}</h3>
+    <p class="artifact-meta">Assignment Context: {{ item.context }}</p>
+    <p><strong>Reflective Note:</strong> {{ item.reflection }}</p>
+    <div class="artifact-content">
+        {% if item.file and item.file != '#' %}
+        <div class="pdf-container" onclick="openModal('{{ url_for('static', filename='artifacts/' + item.file) }}')">
+            <embed src="{{ url_for('static', filename='artifacts/' + item.file) }}" class="pdf-preview">
+            <div class="expand-overlay">Click to Expand</div>
+        </div>
+        {% else %}
+        <div class="pdf-container" onclick="openModal('#')">
+            <p class="placeholder-text">[Artifact Placeholder]</p>
+            <div class="expand-overlay">Click to Expand</div>
+        </div>
+        {% endif %}
+    </div>
+</section>
+{% endfor %}
+
+<!-- Modal for Full Screen View -->
+<div id="pdfModal" class="modal">
+    <div class="modal-content">
+        <span class="close-modal" onclick="closeModal()">&times;</span>
+        <embed id="modalEmbed" src="" width="100%" height="100%">
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    function openModal(src) {
+        if (src === '#' || !src) return;
+        document.getElementById('modalEmbed').src = src;
+        document.getElementById('pdfModal').style.display = "block";
+    }
+
+    function closeModal() {
+        document.getElementById('pdfModal').style.display = "none";
+        document.getElementById('modalEmbed').src = "";
+    }
+
+    window.onclick = function(event) {
+        let modal = document.getElementById('pdfModal');
+        if (event.target == modal) {
+            closeModal();
+        }
+    }
+</script>
+{% endblock %}

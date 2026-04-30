@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+
+{% block title %}Reflection{% endblock %}
+
+{% block content %}
+<section id="reflection-content">
+    <h2>Reflecting on My Development</h2>
+    <p><em>Requirement: Minimum 500 words.</em></p>
+    
+    <div class="reflection-body">
+        {{ data.main_text | safe }}
+    </div>
+
+    <div class="reflection-footer">
+        <h3>Key Reflection Areas:</h3>
+        <ul>
+            <li><strong>Technical & Professional Communication:</strong> What have you learned about the field?</li>
+            <li><strong>Process & Change:</strong> How have your writing or design practices changed over the semester?</li>
+            <li><strong>Challenges:</strong> What challenges did you encounter, and how did you work through them?</li>
+            <li><strong>Process & Collaboration:</strong> How did process writing, collaboration, feedback, revision, or usability testing shape your work?</li>
+            <li><strong>Evolving Identity:</strong> What do your selected artifacts reveal about your strengths, growth, or evolving identity as a writer?</li>
+            <li><strong>Future Application:</strong> How might some of your work this semester connect to your future professional work?</li>
+        </ul>
+    </div>
+</section>
+{% endblock %}

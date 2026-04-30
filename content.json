@@ -1,0 +1,31 @@
+{
+    "home": {
+        "title": "Welcome",
+        "intro_p1": "Welcome to my ENG317 Business and Technical writing Web Portfolio, showcasing some of my best work in the class.",
+        "intro_p2": ""
+    },
+    "about": {
+        "profile_text": "I am Dean Hauser, a senior computer science major at the University of Maine.\r\n\r\nI specialize in problem solving and building full stack web applications.\r\n\r\nMy professional interests include Web Apps, automation, and cyber security.",
+        "industry_text": ""
+    },
+    "artifacts": {
+        "intro": "Below are 2\u20133 pieces of work from this course that represent my development as a writer and communicator. Click on a preview to view it in full screen.",
+        "items": [
+            {
+                "title": "LEGO Star Wars Instruction Set",
+                "context": "Technical Instructions & Usability Testing",
+                "reflection": "This project demonstrates my ability to break down an instruction set into a easy step by step guide that can be used by people of any age. \r\n\r\n",
+                "file": "Final - LEGO Instruction Set.pdf"
+            },
+            {
+                "title": "Technical Communication Memo on Robot.com",
+                "context": "Memo discussing the Design and UI choice of Robot.com",
+                "reflection": "This show my technical skills along with my ability to discuss and critical think about design on websites.",
+                "file": "Dean Hauser - Tech Comm Evaluation MEMO.pdf"
+            }
+        ]
+    },
+    "reflection": {
+        "main_text": "[Your reflection should look back on your learning and development across the semester. It should help the reader understand how your writing, design, and communication practices developed over time.]"
+    }
+}

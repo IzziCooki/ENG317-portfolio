@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+
+{% block title %}Admin Dashboard{% endblock %}
+
+{% block content %}
+<section>
+    <h2>Admin Dashboard</h2>
+    <p>Edit your portfolio content here. Click "Save Changes" at the bottom to update the live site.</p>
+    
+    {% with messages = get_flashed_messages() %}
+      {% if messages %}
+        {% for message in messages %}
+          <div class="flash-message">{{ message }}</div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+
+    <form method="POST">
+        <h3>Home Page</h3>
+        <label>Title:</label>
+        <input type="text" name="home_title" value="{{ content.home.title }}">
+        
+        <label>Paragraph 1:</label>
+        <textarea name="home_p1" style="height: 100px;">{{ content.home.intro_p1 }}</textarea>
+        
+        <label>Paragraph 2:</label>
+        <textarea name="home_p2" style="height: 100px;">{{ content.home.intro_p2 }}</textarea>
+
+        <h3>About Me</h3>
+        <label>Profile Text:</label>
+        <textarea name="about_profile" style="height: 120px;">{{ content.about.profile_text }}</textarea>
+        
+        <label>Industry/Field Text:</label>
+        <textarea name="about_industry" style="height: 120px;">{{ content.about.industry_text }}</textarea>
+
+        <h3>Artifacts</h3>
+        {% for item in content['artifacts']['items'] %}
+        <div class="admin-card">
+            <h4>Artifact {{ loop.index }}</h4>
+            <label>Title:</label>
+            <input type="text" name="art_{{ loop.index0 }}_title" value="{{ item.title }}">
+            
+            <label>Context:</label>
+            <input type="text" name="art_{{ loop.index0 }}_context" value="{{ item.context }}">
+            
+            <label>Reflection:</label>
+            <textarea name="art_{{ loop.index0 }}_reflection" style="height: 80px;">{{ item.reflection }}</textarea>
+            
+            <label>Filename (in static/artifacts/):</label>
+            <input type="text" name="art_{{ loop.index0 }}_file" value="{{ item.file }}">
+        </div>
+        {% endfor %}
+
+        <h3>Reflection Statement</h3>
+        <label>Main Content:</label>
+        <textarea name="reflection_main" style="height: 300px;">{{ content.reflection.main_text }}</textarea>
+
+        <div style="margin-top: 2rem;">
+            <button type="submit">Save Changes</button>
+        </div>
+    </form>
+</section>
+{% endblock %}
