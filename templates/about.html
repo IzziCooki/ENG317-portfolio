@@ -4,8 +4,27 @@
 
 {% block content %}
 <section id="profile">
-    <h2>Profile</h2>
-    <p>{{ data.profile_text }}</p>
-    <p>{{ data.industry_text }}</p>
+    <h2>About Me</h2>
+    
+    <div class="bio-section">
+        <div class="bio-main">
+            <p class="reflection-body">{{ data.profile_text }}</p>
+            <p>{{ data.industry_text }}</p>
+            
+            <div style="margin-top: 3rem;">
+                <h3>{{ data.goals_title }}</h3>
+                <p>{{ data.goals_text }}</p>
+            </div>
+        </div>
+
+        <div class="bio-card">
+            <h3>{{ data.skills_label }}</h3>
+            <div class="skills-tags">
+                {% for skill in data.skills_list.split(',') %}
+                <span class="skill-tag">{{ skill.strip() }}</span>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
 </section>
 {% endblock %}

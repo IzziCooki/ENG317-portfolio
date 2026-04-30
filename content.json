@@ -1,18 +1,29 @@
 {
     "home": {
         "title": "Welcome",
+        "subtitle": "Dean Hauser | ENG 317 Web Portfolio",
         "intro_p1": "Welcome to my ENG317 Business and Technical writing Web Portfolio, showcasing some of my best work in the class.",
-        "intro_p2": ""
+        "intro_p2": "",
+        "highlight_1_title": "Clear Communication",
+        "highlight_1_desc": "Breaking down complex technical concepts into accessible documentation.",
+        "highlight_2_title": "User-Centered Design",
+        "highlight_2_desc": "Focusing on the end-user experience through usability testing and iterative design.",
+        "highlight_3_title": "Technical Expertise",
+        "highlight_3_desc": "Combining computer science knowledge with professional writing standards."
     },
     "about": {
         "profile_text": "I am Dean Hauser, a senior computer science major at the University of Maine.\r\n\r\nI specialize in problem solving and building full stack web applications.\r\n\r\nMy professional interests include Web Apps, automation, and cyber security.",
-        "industry_text": ""
+        "industry_text": "The field of technical communication is essential in bridge the gap between complex engineering systems and the people who use them.",
+        "skills_label": "Key Competencies",
+        "skills_list": "Technical Writing, Full-Stack Development, Usability Testing, System Documentation",
+        "goals_title": "Professional Goals",
+        "goals_text": "I aim to leverage my technical background to create documentation that is both highly accurate and exceptionally easy to follow."
     },
     "artifacts": {
         "intro": "Below are 2\u20133 pieces of work from this course that represent my development as a writer and communicator. Click on a preview to view it in full screen.",
         "items": [
             {
-                "title": "LEGO Star Wars Instruction Set",
+                "title": "LEGO Lighthouse Instruction Set",
                 "context": "Technical Instructions & Usability Testing",
                 "reflection": "This project demonstrates my ability to break down an instruction set into a easy step by step guide that can be used by people of any age. \r\n\r\n",
                 "file": "Final - LEGO Instruction Set.pdf"

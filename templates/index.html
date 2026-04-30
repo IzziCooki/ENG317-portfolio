@@ -3,9 +3,30 @@
 {% block title %}Home{% endblock %}
 
 {% block content %}
-<section id="introduction">
+<div class="hero">
     <h2>{{ data.title }}</h2>
-    <p>{{ data.intro_p1 }}</p>
-    <p>{{ data.intro_p2 }}</p>
+    <p class="hero-subtitle">{{ data.subtitle }}</p>
+</div>
+
+<section id="introduction">
+    <p class="reflection-body">{{ data.intro_p1 }}</p>
+    {% if data.intro_p2 %}
+    <p class="reflection-body">{{ data.intro_p2 }}</p>
+    {% endif %}
+
+    <div class="highlights-grid">
+        <div class="highlight-item">
+            <h3>{{ data.highlight_1_title }}</h3>
+            <p>{{ data.highlight_1_desc }}</p>
+        </div>
+        <div class="highlight-item">
+            <h3>{{ data.highlight_2_title }}</h3>
+            <p>{{ data.highlight_2_desc }}</p>
+        </div>
+        <div class="highlight-item">
+            <h3>{{ data.highlight_3_title }}</h3>
+            <p>{{ data.highlight_3_desc }}</p>
+        </div>
+    </div>
 </section>
 {% endblock %}

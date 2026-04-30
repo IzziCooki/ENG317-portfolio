@@ -42,12 +42,23 @@ def admin():
     if request.method == 'POST':
         # Update Home
         content['home']['title'] = request.form.get('home_title')
+        content['home']['subtitle'] = request.form.get('home_subtitle')
         content['home']['intro_p1'] = request.form.get('home_p1')
         content['home']['intro_p2'] = request.form.get('home_p2')
+        content['home']['highlight_1_title'] = request.form.get('h1_title')
+        content['home']['highlight_1_desc'] = request.form.get('h1_desc')
+        content['home']['highlight_2_title'] = request.form.get('h2_title')
+        content['home']['highlight_2_desc'] = request.form.get('h2_desc')
+        content['home']['highlight_3_title'] = request.form.get('h3_title')
+        content['home']['highlight_3_desc'] = request.form.get('h3_desc')
         
         # Update About
         content['about']['profile_text'] = request.form.get('about_profile')
         content['about']['industry_text'] = request.form.get('about_industry')
+        content['about']['skills_label'] = request.form.get('about_skills_label')
+        content['about']['skills_list'] = request.form.get('about_skills_list')
+        content['about']['goals_title'] = request.form.get('about_goals_title')
+        content['about']['goals_text'] = request.form.get('about_goals_text')
         
         # Update Reflection
         content['reflection']['main_text'] = request.form.get('reflection_main')

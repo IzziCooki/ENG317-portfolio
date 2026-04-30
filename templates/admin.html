@@ -17,21 +17,71 @@
 
     <form method="POST">
         <h3>Home Page</h3>
-        <label>Title:</label>
+        <label>Main Title:</label>
         <input type="text" name="home_title" value="{{ content.home.title }}">
         
-        <label>Paragraph 1:</label>
+        <label>Subtitle / Hero Text:</label>
+        <input type="text" name="home_subtitle" value="{{ content.home.subtitle }}">
+        
+        <label>Introduction Paragraph 1:</label>
         <textarea name="home_p1" style="height: 100px;">{{ content.home.intro_p1 }}</textarea>
         
-        <label>Paragraph 2:</label>
-        <textarea name="home_p2" style="height: 100px;">{{ content.home.intro_p2 }}</textarea>
+        <label>Introduction Paragraph 2 (Optional):</label>
+        <textarea name="home_p2" style="height: 80px;">{{ content.home.intro_p2 }}</textarea>
+
+        <div class="admin-card">
+            <h4>Home Highlights</h4>
+            <div style="display: grid; grid-template-columns: 1fr 2fr; gap: 1rem; margin-bottom: 1rem;">
+                <div>
+                    <label>H1 Title:</label>
+                    <input type="text" name="h1_title" value="{{ content.home.highlight_1_title }}">
+                </div>
+                <div>
+                    <label>H1 Description:</label>
+                    <input type="text" name="h1_desc" value="{{ content.home.highlight_1_desc }}">
+                </div>
+            </div>
+            <div style="display: grid; grid-template-columns: 1fr 2fr; gap: 1rem; margin-bottom: 1rem;">
+                <div>
+                    <label>H2 Title:</label>
+                    <input type="text" name="h2_title" value="{{ content.home.highlight_2_title }}">
+                </div>
+                <div>
+                    <label>H2 Description:</label>
+                    <input type="text" name="h2_desc" value="{{ content.home.highlight_2_desc }}">
+                </div>
+            </div>
+            <div style="display: grid; grid-template-columns: 1fr 2fr; gap: 1rem;">
+                <div>
+                    <label>H3 Title:</label>
+                    <input type="text" name="h3_title" value="{{ content.home.highlight_3_title }}">
+                </div>
+                <div>
+                    <label>H3 Description:</label>
+                    <input type="text" name="h3_desc" value="{{ content.home.highlight_3_desc }}">
+                </div>
+            </div>
+        </div>
 
         <h3>About Me</h3>
-        <label>Profile Text:</label>
-        <textarea name="about_profile" style="height: 120px;">{{ content.about.profile_text }}</textarea>
+        <label>Profile / Bio Text:</label>
+        <textarea name="about_profile" style="height: 150px;">{{ content.about.profile_text }}</textarea>
         
-        <label>Industry/Field Text:</label>
-        <textarea name="about_industry" style="height: 120px;">{{ content.about.industry_text }}</textarea>
+        <label>Industry / Field Perspective:</label>
+        <textarea name="about_industry" style="height: 100px;">{{ content.about.industry_text }}</textarea>
+
+        <div class="admin-card">
+            <h4>Sidebar & Goals</h4>
+            <label>Skills Section Label:</label>
+            <input type="text" name="about_skills_label" value="{{ content.about.skills_label }}">
+            <label>Skills List (comma separated):</label>
+            <input type="text" name="about_skills_list" value="{{ content.about.skills_list }}">
+            
+            <label>Goals Section Title:</label>
+            <input type="text" name="about_goals_title" value="{{ content.about.goals_title }}">
+            <label>Goals Text:</label>
+            <textarea name="about_goals_text" style="height: 80px;">{{ content.about.goals_text }}</textarea>
+        </div>
 
         <h3>Artifacts</h3>
         {% for item in content['artifacts']['items'] %}
@@ -55,7 +105,7 @@
         <label>Main Content:</label>
         <textarea name="reflection_main" style="height: 300px;">{{ content.reflection.main_text }}</textarea>
 
-        <div style="margin-top: 2rem;">
+        <div style="margin-top: 2rem; padding-bottom: 4rem;">
             <button type="submit">Save Changes</button>
         </div>
     </form>
